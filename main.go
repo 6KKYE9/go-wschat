@@ -4,6 +4,7 @@ import (
 	"flag"
 	"log"
 	"net/http"
+	"time"
 )
 
 func main() {
@@ -22,7 +23,8 @@ func main() {
 	})
 
 	log.Printf("wschat 启动，监听 %s", *addr)
-	if err := http.ListenAndServe(*addr, nil); err != nil {
+	srv := &http.Server{Addr: *addr, ReadHeaderTimeout: 10 * time.Second}
+	if err := srv.ListenAndServe(); err != nil {
 		log.Fatal(err)
 	}
 }
